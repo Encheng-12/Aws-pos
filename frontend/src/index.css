@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  color: #008bf5;
+  background: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Nav container & Brand styling */
+.nav-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  /* align-items: center; */
+  
+
+}
+
+.ant-menu-item-selected {
+  border: 1px solid #A5CF83 !important; 
+  border-radius: 6px; /* optional: keep smooth rounded corners */
+  /* box-sizing: border-box !important; */
+  /* box-shadow: inset 0 0 0 1px red; */
+  
+}
+
+
+.nav-label{
+  color: #5CCB5F;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing:-0.02em;
+}
+
+.brand {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 0 20px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  user-select: none;
+  transition: all 0.2s;
+}
+
+.brand:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.brand-mark {
+  display: grid;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 6px;
+  background: #C49A45;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Window decorative dots */
+.window-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.window-dot.red {
+  background: #ff4d4f;
+}
+
+.window-dot.yellow {
+  background: #faad14;
+}
+
+.window-dot.green {
+  background: #52c41a;
+}
+
+/* Custom card hover transitions */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .content-surface {
+    padding: 16px !important;
+  }
+}
