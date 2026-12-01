@@ -38,8 +38,8 @@ const preparePayload = (formValues) => ({
   status: (formValues.status || 'active').toLowerCase(),
 })
 
-export const getProducts = async (page = 1) => {
-  const response = await fetch(`${API_URL}?page=${page}`, {
+export const getProducts = async (page = 1, perPage = 12) => {
+  const response = await fetch(`${API_URL}?page=${page}&per_page=${perPage}`, {
     headers: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',

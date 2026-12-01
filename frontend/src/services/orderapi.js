@@ -156,14 +156,25 @@ export const mapOrderData = (item) => {
   }
 }
 
-export const getOrders = async ({ page = 1, perPage = 10, search = '', status = 'All' } = {}) => {
+export const getOrders = async ({
+  page = 1,
+  perPage = 10,
+  search = '',
+  status = 'All',
+  sortBy = 'invoice_no',
+  sortDirection = 'asc',
+  today = false,
+} = {}) => {
   const params = new URLSearchParams({
     page: page.toString(),
     per_page: perPage.toString(),
+    sort_by: sortBy,
+    sort_direction: sortDirection,
   })
 
   if (search.trim()) params.append('search', search.trim())
   if (status && status !== 'All') params.append('status', status.toLowerCase())
+  if (today) params.append('today', '1')
 
   const response = await fetch(`${ORDERS_URL}?${params.toString()}`, {
     headers: getHeaders(),

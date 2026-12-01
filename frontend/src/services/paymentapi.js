@@ -13,10 +13,10 @@ const mapPaymentData = (item) => ({
   createdAt: item.created_at,
 });
 
-export const getPayments = async (page = 1, method = "all") => {
+export const getPayments = async (page = 1, method = "all", perPage = 10) => {
   const url = new URL(API_URL);
   url.searchParams.append("page", page);
-  url.searchParams.append("per_page", "10");
+  url.searchParams.append("per_page", perPage);
   if (method !== "all") {
     url.searchParams.append("method", method);
   }
