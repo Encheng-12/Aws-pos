@@ -13,7 +13,7 @@ function MainLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const screens = useBreakpoint();
-  const isMobile = !screens.md;
+  const isMobile = screens.md === false;
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -63,35 +63,38 @@ function MainLayout() {
           },
         }}
       >
-        <Sider
-          className="desktop-sider"
-          collapsible
-          collapsed={collapsed}
-          onCollapse={(value) => setCollapsed(value)}
-          width={240}
-          collapsedWidth={80}
-          style={{
-            overflow: "auto",
-            height: "100vh",
-            position: "sticky",
-            top: 0,
-            left: 0,
-            background: "#001529",
-          }}
-        >
-          <Navigation isCollapsed={collapsed} />
-        </Sider>
-        <Drawer
-          className="mobile-nav-drawer"
-          placement="left"
-          open={isMobile && mobileMenuOpen}
-          onClose={() => setMobileMenuOpen(false)}
-          size={280}
-          styles={{ header: { display: "none" }, body: { padding: 0 } }}
-          destroyOnHidden
-        >
-          <Navigation isCollapsed={false} />
-        </Drawer>
+        {isMobile ? (
+          <Drawer
+            className="mobile-nav-drawer"
+            placement="left"
+            open={mobileMenuOpen}
+            onClose={() => setMobileMenuOpen(false)}
+            size={280}
+            styles={{ header: { display: "none" }, body: { padding: 0 } }}
+            destroyOnHidden
+          >
+            <Navigation isCollapsed={false} />
+          </Drawer>
+        ) : (
+          <Sider
+            className="desktop-sider"
+            collapsible
+            collapsed={collapsed}
+            onCollapse={(value) => setCollapsed(value)}
+            width={240}
+            collapsedWidth={80}
+            style={{
+              overflow: "auto",
+              height: "100vh",
+              position: "sticky",
+              top: 0,
+              left: 0,
+              background: "#001529",
+            }}
+          >
+            <Navigation isCollapsed={collapsed} />
+          </Sider>
+        )}
       </ConfigProvider>
 
       <Layout style={{ background: "#f5f7fa" }}>
