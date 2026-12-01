@@ -41,7 +41,7 @@ function StockMovementPage() {
   };
 
   return (
-    <div className="rounded-xl bg-white p-7">
+    <div className="stock-page rounded-xl bg-white p-7">
       {/* =========================
           Header
       ========================= */}

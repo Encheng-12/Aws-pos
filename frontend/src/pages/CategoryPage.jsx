@@ -9,9 +9,9 @@ import CategoryTable from '../components/CategoryTable';
 
 function CategoryPage() {
   return (
-    <>
+    <div className="category-page">
         <CategoryTable />
-    </>
+    </div>
   );
 }
 

@@ -48,6 +48,11 @@ class Order extends Model
         return $this->belongsTo(User::class, 'customer_id', 'id');
     }
 
+    public function cashier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cashier_id', 'id');
+    }
+
     public function payment(): HasMany
     {
         return $this->hasMany(Payment::class);

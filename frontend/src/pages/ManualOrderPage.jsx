@@ -194,7 +194,7 @@ function ManualOrderPage() {
   })
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
+    <div className="manual-order-page" style={{ padding: '24px', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
       {/* Top Header */}
       <Flex justify="space-between" align="center" style={{ marginBottom: 20 }}>
         <div>

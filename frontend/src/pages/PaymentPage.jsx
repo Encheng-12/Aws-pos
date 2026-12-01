@@ -83,7 +83,7 @@ function PaymentPage() {
   };
 
   return (
-    <div className="rounded-xl bg-white p-7">
+    <div className="payment-page rounded-xl bg-white p-7">
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Payments</h1>

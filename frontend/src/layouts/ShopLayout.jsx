@@ -15,6 +15,7 @@ function ShopLayout() {
     <Layout style={{ minHeight: '100vh', background: '#f8fafc' }}>
       {/* Top Shop Navigation Header */}
       <Header
+        className="shop-header"
         style={{
           position: 'sticky',
           top: 0,
@@ -78,6 +79,7 @@ function ShopLayout() {
 
       {/* Main Content Area */}
       <Content
+        className="shop-content"
         style={{
           padding: '24px 32px',
           maxWidth: 1280,

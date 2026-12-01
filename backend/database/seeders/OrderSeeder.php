@@ -26,7 +26,10 @@ class OrderSeeder extends Seeder
         ];
 
         foreach ($orders as $order) {
-            Order::create($order);
+            Order::updateOrCreate(
+                ['invoice_no' => $order['invoice_no']],
+                $order
+            );
         }
     }
 }

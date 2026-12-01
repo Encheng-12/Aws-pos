@@ -109,8 +109,8 @@ function ProductsPage() {
   })
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
-      <Flex justify="space-between" align="center" style={{ marginBottom: 24 }}>
+    <div className="products-page" style={{ padding: '24px', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
+      <Flex className="products-search" justify="space-between" align="center" style={{ marginBottom: 24 }}>
         <Input
           placeholder="Search products or barcode"
           prefix={<SearchOutlined style={{ color: '#bfbfbf' }} />}

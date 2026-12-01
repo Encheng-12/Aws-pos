@@ -1,14 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, useLocation, Link } from "react-router";
-import { Layout, Breadcrumb, Typography, ConfigProvider } from "antd";
+import { Layout, Breadcrumb, Typography, ConfigProvider, Drawer, Button, Grid } from "antd";
+import { MenuOutlined } from "@ant-design/icons";
 import Navigation from "../components/Navigation.jsx";
 
 const { Header, Content, Sider, Footer } = Layout;
 const { Text } = Typography;
+const { useBreakpoint } = Grid;
 
 function MainLayout() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const screens = useBreakpoint();
+  const isMobile = !screens.md;
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   const breadcrumbMap = {
     "/home": ["Overview"],
@@ -55,6 +64,7 @@ function MainLayout() {
         }}
       >
         <Sider
+          className="desktop-sider"
           collapsible
           collapsed={collapsed}
           onCollapse={(value) => setCollapsed(value)}
@@ -71,12 +81,24 @@ function MainLayout() {
         >
           <Navigation isCollapsed={collapsed} />
         </Sider>
+        <Drawer
+          className="mobile-nav-drawer"
+          placement="left"
+          open={isMobile && mobileMenuOpen}
+          onClose={() => setMobileMenuOpen(false)}
+          size={280}
+          styles={{ header: { display: "none" }, body: { padding: 0 } }}
+          destroyOnHidden
+        >
+          <Navigation isCollapsed={false} />
+        </Drawer>
       </ConfigProvider>
 
       <Layout style={{ background: "#f5f7fa" }}>
         <Header
+          className="app-header"
           style={{
-            padding: "0 24px",
+            padding: isMobile ? "0 16px" : "0 24px",
             background: "#ffffff",
             display: "flex",
             alignItems: "center",
@@ -86,26 +108,47 @@ function MainLayout() {
             lineHeight: "56px",
           }}
         >
-          <div
-            className="window-controls"
-            aria-hidden="true"
-            style={{ display: "flex", gap: 8, alignItems: "center" }}
-          >
-            {/* <span className="window-dot red" />
-            <span className="window-dot yellow" />
-            <span className="window-dot green" /> */}
-          </div>
-          <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
-            React Inventory Practice • Ant Design UI
-          </Text>
+          {isMobile ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <Button
+                type="text"
+                icon={<MenuOutlined />}
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open navigation"
+                style={{ width: 40, height: 40 }}
+              />
+              <Text strong style={{ color: "#22a95a", fontSize: 18 }}>
+                MyPOS
+              </Text>
+            </div>
+          ) : (
+            <div
+              className="window-controls"
+              aria-hidden="true"
+              style={{ display: "flex", gap: 8, alignItems: "center" }}
+            />
+          )}
+          {!isMobile && (
+            <Text type="secondary" style={{ fontSize: 13, fontWeight: 500 }}>
+              React Inventory Practice • Ant Design UI
+            </Text>
+          )}
         </Header>
 
-        <Content style={{ margin: "20px 24px 0", minHeight: 280 }}>
-          <Breadcrumb items={breadcrumbItems} style={{ marginBottom: 16 }} />
+        <Content
+          className="app-content"
+          style={{
+            margin: isMobile ? "12px 12px 0" : "20px 24px 0",
+            minHeight: 280,
+          }}
+        >
+          {!isMobile && (
+            <Breadcrumb items={breadcrumbItems} style={{ marginBottom: 16 }} />
+          )}
           <div
             className="content-surface"
             style={{
-              padding: 28,
+              padding: isMobile ? 12 : 28,
               background: "#ffffff",
               borderRadius: 10,
               minHeight: "calc(100vh - 180px)",

@@ -22,7 +22,7 @@ class OrderController extends Controller
 
         $sort_Direction = strtolower($sort_Direction) === 'asc' ? 'asc' : 'desc';
 
-        return Order::with(['customer', 'order_products.products'])
+        return Order::with(['cashier', 'customer', 'order_products.products'])
             ->when($search, function ($query,$search) {
                 return $query->where('invoice_no', 'LIKE', "\%{$search}%");
             })
@@ -117,13 +117,13 @@ class OrderController extends Controller
                 'paid_at'        => now(),
             ]);
 
-            return response()->json($order->load(['customer', 'order_products.products']), 201);
+            return response()->json($order->load(['cashier', 'customer', 'order_products.products']), 201);
         });
     }
 
     public function show(string $id)
     {
-        return Order::with(['customer', 'order_products.products'])->findOrFail($id);
+        return Order::with(['cashier', 'customer', 'order_products.products'])->findOrFail($id);
     }
 
     public function update(Request $request, string$id)
@@ -141,7 +141,7 @@ class OrderController extends Controller
         $order = Order::findOrFail($id);
         $order->update($validated);
 
-        return response()->json($order->load(['customer', 'order_products.products']));
+        return response()->json($order->load(['cashier', 'customer', 'order_products.products']));
     }
 
     public function destroy(string $id)

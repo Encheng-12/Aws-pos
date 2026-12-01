@@ -51,7 +51,28 @@ function OrdersPage() {
         page: currentPage,
         perPage: pageSize,
       })
-      setOrders(fetchedOrders)
+      const cashierIds = [
+        ...new Set(
+          fetchedOrders
+            .filter((order) => order.cashierId && !order.cashierName)
+            .map((order) => order.cashierId)
+        ),
+      ]
+      const cashierUsers = await Promise.all(
+        cashierIds.map(async (id) => [id, await getUserById(id)])
+      )
+      const cashierNames = new Map(
+        cashierUsers
+          .filter(([, cashier]) => cashier?.name)
+          .map(([id, cashier]) => [String(id), cashier.name])
+      )
+      setOrders(
+        fetchedOrders.map((order) => ({
+          ...order,
+          cashierName:
+            order.cashierName || cashierNames.get(String(order.cashierId)) || null,
+        }))
+      )
       setTotalOrders(pagination.total)
       setCurrentPage(pagination.currentPage)
     } catch (error) {
@@ -266,7 +287,7 @@ function OrdersPage() {
   ]
 
   return (
-    <div style={{ padding: '24px', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
+    <div className="orders-page" style={{ padding: '24px', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
       {/* Header Bar */}
       <Flex justify="space-between" align="center" style={{ marginBottom: 20 }}>
         <div>

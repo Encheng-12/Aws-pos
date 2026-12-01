@@ -52,8 +52,8 @@ export default function AuthPage() {
   };
 
   return (
-    <div style={styles.page}>
-      <div style={styles.card}>
+    <div className="auth-page" style={styles.page}>
+      <div className="auth-card" style={styles.card}>
         {/* ---------- Brand panel ---------- */}
         <div style={styles.brandPanel}>
           <div style={styles.brandMark}>
