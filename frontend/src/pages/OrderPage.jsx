@@ -14,6 +14,7 @@ import {
   Spin,
   Pagination,
   App,
+  Grid,
 } from 'antd'
 import {
   PlusOutlined,
@@ -29,6 +30,8 @@ const { Title, Text } = Typography
 function OrdersPage() {
   const navigate = useNavigate()
   const { message } = App.useApp()
+  const screens = Grid.useBreakpoint()
+  const isMobile = screens.md === false
 
   // State Management
   const [orders, setOrders] = useState([])
@@ -298,14 +301,16 @@ function OrdersPage() {
         </div>
 
         <Flex gap="middle" align="center">
-          <Segmented
-            options={[
-              { value: 'table', icon: <UnorderedListOutlined /> },
-              { value: 'cards', icon: <AppstoreOutlined /> },
-            ]}
-            value={viewMode}
-            onChange={(val) => setViewMode(val)}
-          />
+          {!isMobile && (
+            <Segmented
+              options={[
+                { value: 'table', icon: <UnorderedListOutlined /> },
+                { value: 'cards', icon: <AppstoreOutlined /> },
+              ]}
+              value={viewMode}
+              onChange={(val) => setViewMode(val)}
+            />
+          )}
           <Button
             type="primary"
             icon={<PlusOutlined />}
@@ -325,7 +330,7 @@ function OrdersPage() {
 
       {/* Main Content Layout */}
       <Spin spinning={loading}>
-        {viewMode === 'table' ? (
+        {viewMode === 'table' && !isMobile ? (
           <Card
             variant="borderless"
             styles={{ body: { padding: 0 } }}
