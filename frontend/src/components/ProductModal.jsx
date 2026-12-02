@@ -1,6 +1,7 @@
 // src/components/ProductModal.jsx
 import { useEffect, useState } from 'react'
-import { Modal, Form, Input, InputNumber, Select, Row, Col, Button, Spin, App } from 'antd'
+import { Modal, Form, Input, InputNumber, Select, Row, Col, Button, Spin, App, Upload } from 'antd'
+import { UploadOutlined } from '@ant-design/icons'
 import { getCategories } from '../services/categoryapi.js'
 
 const statuses = ['Active', 'Inactive']
@@ -10,6 +11,7 @@ function ProductModal({ open, onCancel, onSave, initialValues, loading }) {
   const [form] = Form.useForm()
   const [categories, setCategories] = useState([])
   const [fetchingCategories, setFetchingCategories] = useState(false)
+  const [imageFileList, setImageFileList] = useState([])
   const isEditing = Boolean(initialValues)
 
   const fetchCategories = async () => {
@@ -31,6 +33,11 @@ function ProductModal({ open, onCancel, onSave, initialValues, loading }) {
   useEffect(() => {
     if (open) {
       const initModal = async () => {
+        setImageFileList(
+          initialValues?.imageUrl
+            ? [{ uid: '-1', name: 'Current product image', status: 'done', url: initialValues.imageUrl }]
+            : []
+        )
         const categoryList = await fetchCategories()
 
         if (initialValues) {
@@ -55,7 +62,13 @@ function ProductModal({ open, onCancel, onSave, initialValues, loading }) {
     form
       .validateFields()
       .then((values) => {
-        onSave(isEditing ? { ...initialValues, ...values } : values)
+        const selectedImage = imageFileList.find((file) => file.originFileObj)?.originFileObj
+        onSave({
+          ...(isEditing ? initialValues : {}),
+          ...values,
+          image: selectedImage,
+          removeImage: isEditing && Boolean(initialValues.imageUrl) && imageFileList.length === 0,
+        })
       })
       .catch((err) => {
         console.log('Validation Error:', err)
@@ -132,6 +145,20 @@ function ProductModal({ open, onCancel, onSave, initialValues, loading }) {
           name="barcode"
         >
           <Input size="large" style={{ borderRadius: 8 }} />
+        </Form.Item>
+
+        <Form.Item label={<span style={{ color: '#6b7280', fontWeight: 500 }}>Product image</span>}>
+          <Upload
+            accept="image/jpeg,image/png,image/webp"
+            listType="picture"
+            maxCount={1}
+            fileList={imageFileList}
+            beforeUpload={() => false}
+            onChange={({ fileList }) => setImageFileList(fileList.slice(-1))}
+          >
+            {imageFileList.length === 0 && <Button icon={<UploadOutlined />}>Choose image</Button>}
+          </Upload>
+          <span style={{ color: '#6b7280', fontSize: 12 }}>JPG, PNG, or WebP (max 5 MB)</span>
         </Form.Item>
 
         <Row gutter={16}>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Typography, Row, Col, Button, Tag, Flex, Card, Input, Spin, Pagination, App } from 'antd'
+import { Typography, Button, Tag, Flex, Card, Input, Spin, Pagination, App } from 'antd'
 import { PlusOutlined, SearchOutlined } from '@ant-design/icons'
 import ProductCard from '../components/ProductCard.jsx'
 import ProductModal from '../components/ProductModal.jsx'
@@ -215,17 +215,23 @@ function ProductsPage() {
       </Card>
 
       <Spin spinning={loading}>
-        <Row gutter={[16, 16]}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 260px))',
+            justifyContent: 'space-between',
+            gap: 16,
+          }}
+        >
           {filteredProducts.map((product) => (
-            <Col xs={24} sm={12} md={8} lg={6} key={product.id}>
-              <ProductCard
-                product={product}
-                onEdit={handleOpenEditModal}
-                onDelete={handleDeleteProduct}
-              />
-            </Col>
+            <ProductCard
+              key={product.id}
+              product={product}
+              onEdit={handleOpenEditModal}
+              onDelete={handleDeleteProduct}
+            />
           ))}
-        </Row>
+        </div>
       </Spin>
 
       <Flex justify="center" style={{ marginTop: 24 }}>

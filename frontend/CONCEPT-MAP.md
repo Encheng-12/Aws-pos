@@ -155,4 +155,10 @@ React form -> Laravel API route -> Laravel controller -> MySQL products table
 MySQL products table -> Laravel API JSON response -> React state -> ProductCard
 ```
 
+Product images are uploaded with the product form, stored on Laravel's public
+filesystem disk, and returned as `image_url` for the product and POS cards.
+Run `php artisan migrate` before use and `php artisan storage:link` for local
+image serving. Production deployments should configure the public disk to use
+persistent object storage.
+
 The UI components can stay almost the same. The future change is where the product data comes from and where it is saved.
