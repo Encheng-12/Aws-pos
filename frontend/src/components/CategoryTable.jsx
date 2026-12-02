@@ -12,6 +12,7 @@ import {
   Popconfirm,
   Modal,
   Form,
+  Grid,
 } from 'antd'
 import {
   EyeOutlined,
@@ -30,6 +31,8 @@ const COLORS = ['#14B8A6', '#F59E0B', '#EC4899', '#2F6FED', '#7C4DFF', '#22C55E'
 
 function CategoryTable() {
   const { message, modal } = App.useApp()
+  const screens = Grid.useBreakpoint()
+  const isMobile = !screens.md
   const [data, setData] = useState([])
   const [loading, setLoading] = useState(false)
   const [searchText, setSearchText] = useState('')
@@ -190,6 +193,7 @@ function CategoryTable() {
     {
       title: 'Category',
       dataIndex: 'name',
+      width: isMobile ? 165 : 260,
       sorter: true,
       render: (name, record, index) => (
         <Space>
@@ -205,13 +209,15 @@ function CategoryTable() {
     {
       title: 'Description',
       dataIndex: 'description',
+      width: 300,
+      responsive: ['md'],
       sorter: true,
       ellipsis: true,
     },
     {
       title: 'Action',
       key: 'action',
-      width: 140,
+      width: isMobile ? 120 : 140,
       render: (_, record) => (
         <Space size="small">
           <Tooltip title="View">
@@ -263,6 +269,7 @@ function CategoryTable() {
         columns={columns}
         dataSource={filteredData}
         pagination={pagination}
+        scroll={{ x: 'max-content' }}
         loading={loading}
         onChange={handleTableChange}
         rowClassName={(_, i) => (i % 2 === 1 ? 'row-alt' : '')}

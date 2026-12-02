@@ -82,6 +82,7 @@ function ProductModal({ open, onCancel, onSave, initialValues, loading }) {
 
   return (
     <Modal
+      className="product-modal"
       open={open}
       title={
         <span style={{ fontSize: 18, fontWeight: 700, color: '#111827' }}>
