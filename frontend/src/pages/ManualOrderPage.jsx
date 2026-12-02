@@ -279,7 +279,14 @@ function ManualOrderPage() {
 
           {/* Product Grid */}
           <Spin spinning={loading}>
-            <Row gutter={[16, 16]}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 220px))',
+                justifyContent: 'space-between',
+                gap: 16,
+              }}
+            >
               {filteredProducts.map((product) => {
                 const cartItem = cart.find((item) => item.id === product.id)
                 const itemData = {
@@ -292,19 +299,18 @@ function ManualOrderPage() {
                 }
 
                 return (
-                  <Col xs={24} sm={12} md={8} lg={8} key={product.id}>
-                    <ManualOrderCard
-                      item={itemData}
-                      onIncrease={() => handleAddToCart(product)}
-                      onDecrease={() =>
-                        cartItem && handleUpdateQuantity(product.id, cartItem.quantity - 1)
-                      }
-                      onRemove={() => handleRemoveFromCart(product.id)}
-                    />
-                  </Col>
+                  <ManualOrderCard
+                    key={product.id}
+                    item={itemData}
+                    onIncrease={() => handleAddToCart(product)}
+                    onDecrease={() =>
+                      cartItem && handleUpdateQuantity(product.id, cartItem.quantity - 1)
+                    }
+                    onRemove={() => handleRemoveFromCart(product.id)}
+                  />
                 )
               })}
-            </Row>
+            </div>
           </Spin>
 
           {/* Pagination */}

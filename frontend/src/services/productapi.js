@@ -19,6 +19,7 @@ export const getCategories = async (page = 0) => {
 const mapProductData = (item) => ({
   id: item.id,
   name: item.name,
+  imageUrl: item.image_url || null,
   barcode: item.barcode || '',
   category: item.category?.name || item.categories?.name || 'Uncategorized',
   cid: item.cid || item.category_id || 1,
@@ -37,6 +38,24 @@ const preparePayload = (formValues) => ({
   stock_quantity: Number(formValues.quantity ?? 0),
   status: (formValues.status || 'active').toLowerCase(),
 })
+
+const createFormData = (formValues) => {
+  const payload = preparePayload(formValues)
+  const body = new FormData()
+
+  Object.entries(payload).forEach(([key, value]) => {
+    body.append(key, value)
+  })
+
+  if (formValues.image instanceof File) {
+    body.append('image', formValues.image)
+  }
+  if (formValues.removeImage) {
+    body.append('remove_image', '1')
+  }
+
+  return body
+}
 
 export const getProducts = async (page = 1, perPage = 12) => {
   const response = await fetch(`${API_URL}?page=${page}&per_page=${perPage}`, {
@@ -62,11 +81,8 @@ export const getProducts = async (page = 1, perPage = 12) => {
 export const createProduct = async (productData) => {
   const response = await fetch(`${API_URL}`, {
     method: 'POST',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(preparePayload(productData)),
+    headers: { Accept: 'application/json' },
+    body: createFormData(productData),
   })
 
   if (!response.ok) {
@@ -81,13 +97,13 @@ export const createProduct = async (productData) => {
 }
 
 export const updateProduct = async (id, productData) => {
+  const body = createFormData(productData)
+  body.append('_method', 'PUT')
+
   const response = await fetch(`${API_URL}/${id}`, {
-    method: 'PUT',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(preparePayload(productData)),
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body,
   })
 
   if (!response.ok) {

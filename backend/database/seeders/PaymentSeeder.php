@@ -26,7 +26,10 @@ class PaymentSeeder extends Seeder
         ];
 
         foreach ($payments as $payment) {
-            Payment::create($payment);
+            Payment::updateOrCreate(
+                ['reference_no' => $payment['reference_no']],
+                $payment
+            );
         }
     }
 }

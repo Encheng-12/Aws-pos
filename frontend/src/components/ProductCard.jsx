@@ -15,7 +15,9 @@ function ProductCard({ product, onEdit, onDelete }) {
       style={{
         borderRadius: 12,
         borderColor: '#e5e7eb',
-        height: '100%',
+        width: '100%',
+        height: 360,
+        boxSizing: 'border-box',
         boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
       }}
       styles={{
@@ -25,43 +27,79 @@ function ProductCard({ product, onEdit, onDelete }) {
           flexDirection: 'column',
           justifyContent: 'space-between',
           height: '100%',
+          boxSizing: 'border-box',
+          overflow: 'hidden',
         },
       }}
     >
-      <div>
-        {/* Header: Icon, Name & Quantity */}
-        <Flex justify="space-between" align="center" style={{ marginBottom: 12 }}>
-          <Flex align="center" gap={8}>
-            <GlobalOutlined style={{ color: '#059669', fontSize: 18 }} />
-            <Title level={5} style={{ margin: 0, fontWeight: 700, fontSize: 15 }}>
-              {product.name}
-            </Title>
-          </Flex>
-          <Text strong style={{ color: '#059669', fontSize: 15 }}>
-            {product.quantity}
+      <div
+        style={{
+          width: '100%',
+          height: 150,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#f3f4f6',
+          borderRadius: 8,
+          overflow: 'hidden',
+        }}
+      >
+        {product.imageUrl ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        ) : (
+          <GlobalOutlined style={{ color: '#9ca3af', fontSize: 32 }} />
+        )}
+      </div>
+      {/* Header: Icon, Name & Quantity */}
+      <Flex justify="space-between" align="center">
+        <Flex align="center" gap={8} style={{ minWidth: 0, overflow: 'hidden' }}>
+          <GlobalOutlined style={{ color: '#059669', fontSize: 18 }} />
+          <Title
+            level={5}
+            ellipsis={{ tooltip: product.name }}
+            style={{ minWidth: 0, margin: 0, fontWeight: 700, fontSize: 15 }}
+          >
+            {product.name}
+          </Title>
+        </Flex>
+        <Text strong style={{ color: '#059669', fontSize: 15 }}>
+          {product.quantity}
+        </Text>
+      </Flex>
+
+      {/* Details Grid */}
+      <Flex vertical gap={6}>
+        <Flex justify="space-between" gap={8}>
+          <Text type="secondary" style={{ fontSize: 12 }}>Category</Text>
+          <Text
+            ellipsis={{ tooltip: product.category }}
+            style={{ maxWidth: '60%', fontSize: 12, color: '#4b5563', textAlign: 'right' }}
+          >
+            {product.category}
           </Text>
         </Flex>
 
-        {/* Details Grid */}
-        <Flex vertical gap={6} style={{ marginBottom: 16 }}>
-          <Flex justify="space-between">
-            <Text type="secondary" style={{ fontSize: 12 }}>Category</Text>
-            <Text style={{ fontSize: 12, color: '#4b5563' }}>{product.category}</Text>
-          </Flex>
-
-          <Flex justify="space-between">
-            <Text type="secondary" style={{ fontSize: 12 }}>Selling Price / Cost</Text>
-            <Text style={{ fontSize: 12, color: '#4b5563' }}>
-              ${Number(product.sellingPrice || 0).toFixed(2)} / ${Number(product.costPrice || 0).toFixed(2)}
-            </Text>
-          </Flex>
-
-          <Flex justify="space-between">
-            <Text type="secondary" style={{ fontSize: 12 }}>Barcode</Text>
-            <Text style={{ fontSize: 12, color: '#4b5563' }}>{product.barcode || '-'}</Text>
-          </Flex>
+        <Flex justify="space-between" gap={8}>
+          <Text type="secondary" style={{ fontSize: 12 }}>Selling Price / Cost</Text>
+          <Text ellipsis style={{ maxWidth: '60%', fontSize: 12, color: '#4b5563', textAlign: 'right' }}>
+            ${Number(product.sellingPrice || 0).toFixed(2)} / ${Number(product.costPrice || 0).toFixed(2)}
+          </Text>
         </Flex>
-      </div>
+
+        <Flex justify="space-between" gap={8}>
+          <Text type="secondary" style={{ fontSize: 12 }}>Barcode</Text>
+          <Text
+            ellipsis={{ tooltip: product.barcode || '-' }}
+            style={{ maxWidth: '60%', fontSize: 12, color: '#4b5563', textAlign: 'right' }}
+          >
+            {product.barcode || '-'}
+          </Text>
+        </Flex>
+      </Flex>
 
       {/* Card Footer: Status Tag & Delete Action */}
       <Flex justify="space-between" align="center" style={{ paddingTop: 8 }}>
